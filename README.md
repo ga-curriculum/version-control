@@ -18,9 +18,9 @@
 
 Upon completion of this session, participants will be able to:
 
-  * [cite\_start]**Initialize** and **manage** repositories using Git commands[cite: 7].
-  * [cite\_start]**Develop** clear versioning strategies for collaboration[cite: 8].
-  * [cite\_start]**Employ** AI to draft professional commit messages and documentation[cite: 8].
+  * **Initialize** and **manage** repositories using Git commands.
+  * **Develop** clear versioning strategies for collaboration.
+  * **Employ** AI to draft professional commit messages and documentation.
 
 -----
 
@@ -37,7 +37,7 @@ Upon completion of this session, participants will be able to:
 
 ## 1\. Git Fundamentals: Initialization and Management
 
-[cite\_start]**Learning objective:** Initialize and manage repositories using Git commands[cite: 7].
+**Learning objective:** Initialize and manage repositories using Git commands.
 
 ### The Problem with "Final\_v2\_Real.zip"
 
@@ -71,7 +71,7 @@ To initialize and manage a project, we use the command line (Terminal/Git Bash).
 graph LR
     A[Working Directory] -- "git add" --> B[Staging Area]
     B -- "git commit" --> C[Local Repository]
-    C -- "git push" --> D[Remote Repository (GitHub)]
+    C -- "git push" --> D[Remote Repository like GitHub]
     
     style A fill:#ff9,stroke:#333
     style B fill:#9f9,stroke:#333
@@ -83,7 +83,7 @@ graph LR
 
 ## 2\. Versioning Strategies for Collaboration
 
-[cite\_start]**Learning objective:** Develop clear versioning strategies for collaboration[cite: 8].
+**Learning objective:** Develop clear versioning strategies for collaboration.
 
 When working in teams, simply saving changes isn't enough. You need a **strategy** to ensure your changes don't overwrite your teammate's work.
 
@@ -120,7 +120,7 @@ gitGraph
 
 ## 3\. Employing AI for Documentation and Commits
 
-[cite\_start]**Learning objective:** Employ AI to draft professional commit messages and documentation[cite: 8].
+**Learning objective:** Employ AI to draft professional commit messages and documentation.
 
 One of the hardest parts of version control is maintaining clear documentation. Developers often write lazy commit messages like "fixed stuff," which is unhelpful for the team. AI can serve as a documentation assistant.
 
@@ -149,7 +149,7 @@ A **Changelog** is a file (usually `CHANGELOG.md`) that lists every notable chan
 
 ## 4\. Lab: Collaborative Version Control
 
-**Learning objective:** Simulate a professional development workflow by managing local project versions manually. [cite\_start]Students will create multiple versions of an HTML/CSS project using clearly labeled folders, record changes in a changelog document, and use AI to generate concise commit-style summaries and documentation entries for each iteration[cite: 7].
+**Learning objective:** Simulate a professional development workflow by managing local project versions manually. Students will create multiple versions of an HTML/CSS project using clearly labeled folders, record changes in a changelog document, and use AI to generate concise commit-style summaries and documentation entries for each iteration.
 
 ### Overview
 
