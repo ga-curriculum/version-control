@@ -53,6 +53,12 @@ To manage a repository effectively, you must understand the three zones a file c
 2.  **Staging Area:** A preparatory zone where you list files to be included in the next snapshot.
 3.  **Repository (Local):** The database where Git permanently stores the snapshots (commits).
 
+
+
+![Git Flow](./assets/git-flow-1.png)
+
+
+
 ### Core Commands
 
 To initialize and manage a project, we use the command line (Terminal/Git Bash).
