@@ -230,16 +230,14 @@ index 83c4.e92 100644
  </body>
 ```
 
-### Mermaid Diagram Code
-
-While Mermaid cannot render the *text content* differences (like the red/green text above), it is used to visualize the **commit history** where the diff takes place.
+### The Change Diagram
 
 The diagram below visualizes the two states (commits) that are being compared to generate the diff above.
 
 ```mermaid
 gitGraph
-   commit id: "Initial-Commit" tag: "v1.0"
-   commit id: "Change-Title"
+   commit id: "Initial-Commit" tag: "v1.0.0"
+   commit id: "Change-Title" tag: "v1.0.1"
    
    %% The 'diff' is the comparison between these two points
 ```
