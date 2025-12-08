@@ -39,6 +39,12 @@ Upon completion of this session, participants will be able to:
 
 **Learning objective:** Initialize and manage repositories using Git commands.
 
+### What is version control ?
+
+Version control is essentially a "save point" system for your project files. It allows you to track changes over time, revert to previous versions if something breaks, and collaborate with others without overwriting each other's work.
+
+Git is the most popular tool for doing this. Here are the core concepts and a basic workflow to get you started.
+
 ### The Problem with "Final\_v2\_Real.zip"
 
 Before Version Control Systems (VCS), developers managed changes by saving copies of folders (`Project_v1`, `Project_v2`). This was error-prone and made combining work from two people nearly impossible.
@@ -59,17 +65,46 @@ To manage a repository effectively, you must understand the three zones a file c
 
 
 
-### Core Commands
+### The Basic Git Workflow
 
-To initialize and manage a project, we use the command line (Terminal/Git Bash).
+Here is the loop you will repeat constantly when using Git:
 
-| Command | Description | Analogy |
-| :--- | :--- | :--- |
-| `git init` | Starts tracking the current folder. | Buying a blank photo album. |
-| `git status` | Shows which files have changed. | Checking which photos are on the table. |
-| `git add <file>` | Moves a file to the Staging Area. | Putting a photo in the plastic sleeve (but not sealing it). |
-| `git commit -m "msg"` | Saves the Staging Area to the Repository. | Sealing the page and writing a caption. |
-| `git log` | Shows the history of changes. | Flipping through the pages of the album. |
+**Step 1: Initialize**
+Turn a regular folder into a Git repository.
+
+```bash
+git init
+```
+
+**Step 2: Check Status**
+See which files have been changed and what is currently staged.
+
+```bash
+git status
+```
+
+**Step 3: Add (Stage)**
+Move changes from your Working Directory to the Staging Area. You are telling Git, "I want to include this file in the next snapshot."
+
+```bash
+git add filename.txt
+# OR to add all changed files:
+git add .
+```
+
+**Step 4: Commit**
+Take the snapshot. This moves the changes from the Staging Area to the Local Repository. Always include a clear message explaining *what* you changed.
+
+```bash
+git commit -m "Fixed the navigation bar bug"
+```
+
+### 3\. Branching and Merging
+
+This is Git's superpower. A **branch** allows you to create a parallel version of your project. You can work on a new feature in a separate branch without affecting the main "stable" version of your code.
+
+  * **Main (or Master):** The default branch, usually containing the production-ready code.
+  * **Feature Branch:** A temporary branch where you work on a specific task.
 
 ### Visualizing the Workflow
 
@@ -85,9 +120,48 @@ graph LR
     style D fill:#ccc,stroke:#333
 ```
 
+**Common Branch Commands:**
+
+  * `git branch feature-login`: Create a new branch called "feature-login".
+  * `git checkout feature-login`: Switch to that branch to start working.
+  * `git merge feature-login`: When you are done, switch back to `main` and run this to combine your feature into the main code.
+
+### 4\. Remote Repositories (GitHub/GitLab)
+
+So far, everything has happened on your computer. To back up your code or collaborate, you use a **Remote** (like GitHub).
+
+  * **Push:** Uploads your local commits to the remote server.
+    ```bash
+    git push origin main
+    ```
+  * **Pull:** Downloads new changes from the remote server to your computer (useful if a teammate added code).
+    ```bash
+    git pull origin main
+    ```
+
+### Summary of Terms
+
+  * **Repository (Repo):** The project folder tracked by Git.
+  * **Commit:** A saved snapshot of the project at a specific point in time.
+  * **Clone:** Downloading an existing repository from the internet to your machine.
+  * **Conflict:** When Git can't automatically merge branches because two people changed the exact same line of code in different ways.
+
+
+### Core Commands
+
+To initialize and manage a project, we use the command line (Terminal/Git Bash).
+
+| Command | Description | Analogy |
+| :--- | :--- | :--- |
+| `git init` | Starts tracking the current folder. | Buying a blank photo album. |
+| `git status` | Shows which files have changed. | Checking which photos are on the table. |
+| `git add <file>` | Moves a file to the Staging Area. | Putting a photo in the plastic sleeve (but not sealing it). |
+| `git commit -m "msg"` | Saves the Staging Area to the Repository. | Sealing the page and writing a caption. |
+| `git log` | Shows the history of changes. | Flipping through the pages of the album. |
+
 -----
 
-## 2\. Versioning Strategies for Collaboration
+## 2. Versioning Strategies for Collaboration
 
 **Learning objective:** Develop clear versioning strategies for collaboration.
 
@@ -130,17 +204,62 @@ gitGraph
 
 One of the hardest parts of version control is maintaining clear documentation. Developers often write lazy commit messages like "fixed stuff," which is unhelpful for the team. AI can serve as a documentation assistant.
 
+Here is an explanation of what a "Code Diff" looks like, followed by the Mermaid code to visualize the context in which a diff occurs.
+
+### The Code Diff Example
+
+A `git diff` doesn't show the whole file; it only shows the lines that changed.
+
+  * **Red lines (`-`)** are what existed before (and were removed).
+  * **Green lines (`+`)** are what exist now (and were added).
+
+**Scenario:** We are changing a website's title from "Welcome" to "Hello World".
+
+**Terminal Output:**
+
+```diff
+diff --git a/index.html b/index.html
+index 83c4.e92 100644
+--- a/index.html
++++ b/index.html
+@@ -5,7 +5,7 @@
+ <body>
+-    <h1>Welcome</h1>
++    <h1>Hello World</h1>
+     <p>This is a paragraph.</p>
+ </body>
+```
+
+### Mermaid Diagram Code
+
+While Mermaid cannot render the *text content* differences (like the red/green text above), it is used to visualize the **commit history** where the diff takes place.
+
+The diagram below visualizes the two states (commits) that are being compared to generate the diff above.
+
+```mermaid
+gitGraph
+   commit id: "Initial-Commit" tag: "v1.0"
+   commit id: "Change-Title"
+   
+   %% The 'diff' is the comparison between these two points
+```
+
+### Key Takeaway
+
+  * **The Diagram** shows *when* the change happened (the timeline).
+  * **The Diff** shows *what* specifically changed inside the files between those two dots on the timeline.
+
 ### Generating Commit Messages
 
 You can paste your code changes (a "diff") into an AI tool to generate a standardized commit message.
 
 **Prompt Strategy:**
 
-> "I have made the following changes to my CSS file: changed the header color to blue and fixed a padding issue on mobile. Please generate a concise git commit message following the 'Conventional Commits' standard (e.g., feat:, fix:, style:)."
+> "I have made the following changes to my HTML file: changed the heading of my page and added a paragraph. Please generate a concise git commit message following the 'Conventional Commits' standard (e.g., feat:, fix:, style:)."
 
 **AI Output Example:**
 
-> `fix(css): correct mobile padding and update header color scheme`
+> `fix(html): update heading scheme`
 
 ### Automating Changelogs
 
