@@ -2,109 +2,149 @@
 
 **Session Time:** 120 minutes
 
------
+---
 
 ## Table of Contents
 
-1.  Git Fundamentals: Initialization and Management
-2.  Versioning Strategies for Collaboration
-3.  AI-Assisted Documentation and Commits
-4.  Lab: Collaborative Version Control
-5.  Wrap-Up and Reflection
+1.  Introduction to Version Control
+2.  Setting Up: Git Installation and Terminal/Git Bash
+3.  Git Fundamentals: Initialization and Management
+4.  Versioning Strategies for Collaboration
+5.  AI-Assisted Documentation and Commits
+6.  Wrap-Up and Reflection
 
------
+---
 
 ## Learning Objectives
 
 Upon completion of this session, participants will be able to:
 
-  * **Initialize** and **manage** repositories using Git commands.
-  * **Develop** clear versioning strategies for collaboration.
-  * **Employ** AI to draft professional commit messages and documentation.
+* **Install** and configure Git and a terminal environment.
+* **Initialize** and **manage** repositories using Git commands.
+* **Develop** clear versioning strategies for collaboration.
+* **Employ** AI to draft professional commit messages and documentation.
 
------
+---
 
 ## Session Breakdown
 
 | Segment | Topic | Duration (minutes) |
 | :--- | :--- | :--- |
-| **Concept I** | Git Fundamentals & Repository Management | 50 |
-| **Concept II** | Collaboration Strategies & AI Documentation | 20 |
-| **Practical Lab** | Lab: Collaborative Version Control | 50 |
+| **Concept I** | Introduction & Setup | 30 |
+| **Concept II** | Git Fundamentals & Repository Management | 45 |
+| **Concept III** | Collaboration Strategies & AI Documentation | 30 |
+| **Wrap-Up** | Wrap-Up and Reflection | 15 |
 | **Total** | | **120 minutes** |
 
------
+---
 
-## 1\. Git Fundamentals: Initialization and Management
+## 1. Introduction to Version Control
 
-**Learning objective:** Initialize and manage repositories using Git commands.
+### What is version control?
 
-### What is version control ?
+Version control is essentially a "save point" system for your project files. It allows you to track changes over time, revert to previous versions if something breaks, and collaborate with others without overwriting each other's work. Git is the most popular tool for doing this.
 
-Version control is essentially a "save point" system for your project files. It allows you to track changes over time, revert to previous versions if something breaks, and collaborate with others without overwriting each other's work.
+### The Problem with "Final_v2_Real.zip"
 
-Git is the most popular tool for doing this. Here are the core concepts and a basic workflow to get you started.
-
-### The Problem with "Final\_v2\_Real.zip"
-
-Before Version Control Systems (VCS), developers managed changes by saving copies of folders (`Project_v1`, `Project_v2`). This was error-prone and made combining work from two people nearly impossible.
+Before Version Control Systems (VCS), developers managed changes by saving copies of folders (like `Project_v1`, `Project_v2`). This was error-prone and made combining work from two people nearly impossible. 
 
 **Git** solves this by tracking "snapshots" of your code over time. It allows you to travel back to previous versions and merge work from different developers.
+
+---
+
+## 2. Understanding the Terminal and Git Setup
+
+Before we can start saving snapshots of our code, we need to understand the environment where Git operates and install the necessary software.
+
+### What is a Terminal?
+
+Most people interact with computers using a Graphical User Interface (GUI)—clicking folders, dragging files, and using menus. A **Terminal** allows you to interact with your computer using a Command Line Interface (CLI). Instead of clicking, you type text commands to perform tasks.
+
+
+
+**Why do developers use the Terminal?**
+* **Power and Control:** Many developer tools (like Git, web servers, and AI deployment tools) are built specifically for the command line.
+* **Speed:** Once you learn the commands, typing is often much faster than navigating through visual menus.
+* **Automation:** Terminal commands can be scripted together to automate repetitive tasks.
+
+### Basic Terminal Navigation
+
+Before you can use Git to track a project folder, you must use the terminal to navigate *into* that folder. Here are the absolute essential commands you will use every day:
+
+| Command | Action | Example Usage |
+| :--- | :--- | :--- |
+| `pwd` OR `cd` | **P**rint **W**orking **D**irectory. Shows the exact path of the folder you are currently inside. | `pwd` |
+| `ls` OR `dir` | **L**i**s**t. Shows all files and folders inside your current directory. | `ls` |
+| `cd <folder>` | **C**hange **D**irectory. Moves you inside the specified folder. | `cd Documents` |
+| `cd ..`| Moves you "up" or "back" one folder level. | `cd ..` |
+| `mkdir <name>` | **M**a**k**e **dir**ectory. Creates a brand new folder. | `mkdir my-website` |
+
+> **Practical Use Case:** To start a new project, you would open your terminal, type `cd Documents` to move to your documents folder, type `mkdir new-project` to create the folder, and finally `cd new-project` to enter it. Only then are you ready for Git!
+
+### Installing Git
+
+* **Windows Users:** Download the Git installer from the official website (git-scm.com). During installation, this will also install **Git Bash**. Git Bash is highly recommended for Windows users because it provides a standard, industry-friendly command-line environment.
+* **macOS Users:** You can install Git by downloading the installer from the official site, or if you use Homebrew, by running `brew install git` in your terminal. You can use the built-in **Terminal** app found in your Applications folder.
+* **Linux Users:** Use your distribution's package manager (for example, `sudo apt install git` on Ubuntu).
+
+### Terminal and Git Bash Setup
+
+Once installed, open your terminal application (Terminal on macOS/Linux, or Git Bash on Windows). 
+
+Before taking your first "snapshot", you need to introduce yourself to Git. Git wants to know who is making changes so it can label them accurately. Run these two commands, replacing the placeholder text with your actual name and email:
+
+```bash
+git config --global user.name "Your First and Last Name"
+git config --global user.email "your.email@example.com"
+
+```
+
+---
+
+## 3. Git Fundamentals: Initialization and Management
+
+**Learning objective:** Initialize and manage repositories using Git commands.
 
 ### The Three States of Git
 
 To manage a repository effectively, you must understand the three zones a file can reside in:
 
-1.  **Working Directory:** The files you are currently editing on your computer.
-2.  **Staging Area:** A preparatory zone where you list files to be included in the next snapshot.
-3.  **Repository (Local):** The database where Git permanently stores the snapshots (commits).
-
+1. **Working Directory:** The files you are currently editing on your computer.
+2. **Staging Area:** A preparatory zone where you list files to be included in the next snapshot.
+3. **Repository (Local):** The database where Git permanently stores the snapshots (commits).
 
 
 ![Git Flow](./assets/git-flow-1.png)
-
 
 
 ### The Basic Git Workflow
 
 Here is the loop you will repeat constantly when using Git:
 
-**Step 1: Initialize**
-Turn a regular folder into a Git repository.
-
+* **Step 1: Initialize:** Turn a regular folder into a Git repository.
 ```bash
 git init
 ```
 
-**Step 2: Check Status**
-See which files have been changed and what is currently staged.
 
+* **Step 2: Check Status:** See which files have been changed and what is currently staged.
 ```bash
 git status
 ```
 
-**Step 3: Add (Stage)**
-Move changes from your Working Directory to the Staging Area. You are telling Git, "I want to include this file in the next snapshot."
 
+* **Step 3: Add (Stage):** Move changes from your Working Directory to the Staging Area. You are telling Git, "I want to include this file in the next snapshot."
 ```bash
 git add filename.txt
-# OR to add all changed files:
+# OR to add all changed files at once:
 git add .
 ```
 
-**Step 4: Commit**
-Take the snapshot. This moves the changes from the Staging Area to the Local Repository. Always include a clear message explaining *what* you changed.
 
+* **Step 4: Commit:** Take the snapshot. This moves the changes from the Staging Area to the Local Repository. Always include a clear message explaining *what* you changed.
 ```bash
 git commit -m "Fixed the navigation bar bug"
 ```
-
-### 3\. Branching and Merging
-
-This is Git's superpower. A **branch** allows you to create a parallel version of your project. You can work on a new feature in a separate branch without affecting the main "stable" version of your code.
-
-  * **Main (or Master):** The default branch, usually containing the production-ready code.
-  * **Feature Branch:** A temporary branch where you work on a specific task.
 
 ### Visualizing the Workflow
 
@@ -120,48 +160,56 @@ graph LR
     style D fill:#ccc,stroke:#333
 ```
 
+
+### Branching and Merging
+
+This is Git's superpower. A **branch** allows you to create a parallel version of your project. You can work on a new feature in a separate branch without affecting the main "stable" version of your code.
+
+* **Main (or Master):** The default branch, usually containing the production-ready code.
+* **Feature Branch:** A temporary branch where you work on a specific task.
+
 **Common Branch Commands:**
 
-  * `git branch feature-login`: Create a new branch called "feature-login".
-  * `git checkout feature-login`: Switch to that branch to start working.
-  * `git merge feature-login`: When you are done, switch back to `main` and run this to combine your feature into the main code.
+* `git branch feature-login`: Create a new branch called "feature-login".
+* `git checkout feature-login`: Switch to that branch to start working.
+* `git merge feature-login`: When you are done, switch back to `main` and run this to combine your feature into the main code.
 
-### 4\. Remote Repositories (GitHub/GitLab)
+### Remote Repositories (GitHub/GitLab)
 
 So far, everything has happened on your computer. To back up your code or collaborate, you use a **Remote** (like GitHub).
 
-  * **Push:** Uploads your local commits to the remote server.
-    ```bash
-    git push origin main
-    ```
-  * **Pull:** Downloads new changes from the remote server to your computer (useful if a teammate added code).
-    ```bash
-    git pull origin main
-    ```
-
-### Summary of Terms
-
-  * **Repository (Repo):** The project folder tracked by Git.
-  * **Commit:** A saved snapshot of the project at a specific point in time.
-  * **Clone:** Downloading an existing repository from the internet to your machine.
-  * **Conflict:** When Git can't automatically merge branches because two people changed the exact same line of code in different ways.
+* **Push:** Uploads your local commits to the remote server.
+```bash
+git push origin main
+```
 
 
-### Core Commands
+* **Pull:** Downloads new changes from the remote server to your computer (useful if a teammate added code).
+```bash
+git pull origin main
+```
+
+
+
+### Summary of Terms and Core Commands
 
 To initialize and manage a project, we use the command line (Terminal/Git Bash).
 
-| Command | Description | Analogy |
-| :--- | :--- | :--- |
+| Command / Term | Description | Analogy |
+| --- | --- | --- |
+| **Repository (Repo)** | The project folder tracked by Git. | - |
+| **Commit** | A saved snapshot of the project at a specific point in time. | - |
+| **Clone** | Downloading an existing repository from the internet to your machine. | - |
+| **Conflict** | When Git can't automatically merge branches because two people changed the exact same line of code in different ways. | - |
 | `git init` | Starts tracking the current folder. | Buying a blank photo album. |
 | `git status` | Shows which files have changed. | Checking which photos are on the table. |
 | `git add <file>` | Moves a file to the Staging Area. | Putting a photo in the plastic sleeve (but not sealing it). |
 | `git commit -m "msg"` | Saves the Staging Area to the Repository. | Sealing the page and writing a caption. |
 | `git log` | Shows the history of changes. | Flipping through the pages of the album. |
 
------
+---
 
-## 2. Versioning Strategies for Collaboration
+## 4. Versioning Strategies for Collaboration
 
 **Learning objective:** Develop clear versioning strategies for collaboration.
 
@@ -171,18 +219,16 @@ When working in teams, simply saving changes isn't enough. You need a **strategy
 
 A **branch** allows you to diverge from the main line of development and continue to work without messing up the main code.
 
-  * **Main Branch (usually `main` or `master`):** This is the "production-ready" code. It should always be working.
-  * **Feature Branch:** A temporary branch created to build a specific feature (e.g., `feature/login-page`).
+* **Main Branch (usually `main` or `master`):** This is the "production-ready" code. It should always be working.
+* **Feature Branch:** A temporary branch created to build a specific feature (e.g., `feature/login-page`).
 
 ### Semantic Versioning (SemVer)
 
 Professional software often uses a numbering system called **SemVer** (Format: `MAJOR.MINOR.PATCH`) to communicate the impact of changes.
 
-  * **MAJOR (1.0.0):** Incompatible API changes (Breaking changes).
-  * **MINOR (1.1.0):** Added functionality in a backward-compatible manner.
-  * **PATCH (1.1.1):** Backward-compatible bug fixes.
-
-<!-- end list -->
+* **MAJOR (1.0.0):** Incompatible API changes (Breaking changes).
+* **MINOR (1.1.0):** Added functionality in a backward-compatible manner.
+* **PATCH (1.1.1):** Backward-compatible bug fixes.
 
 ```mermaid
 gitGraph
@@ -196,22 +242,20 @@ gitGraph
     commit id: "Bug Fix" tag: "v1.1.1"
 ```
 
------
+---
 
-## 3\. Employing AI for Documentation and Commits
+## 5. Employing AI for Documentation and Commits
 
 **Learning objective:** Employ AI to draft professional commit messages and documentation.
 
 One of the hardest parts of version control is maintaining clear documentation. Developers often write lazy commit messages like "fixed stuff," which is unhelpful for the team. AI can serve as a documentation assistant.
 
-Here is an explanation of what a "Code Diff" looks like, followed by the Mermaid code to visualize the context in which a diff occurs.
-
 ### The Code Diff Example
 
 A `git diff` doesn't show the whole file; it only shows the lines that changed.
 
-  * **Red lines (`-`)** are what existed before (and were removed).
-  * **Green lines (`+`)** are what exist now (and were added).
+* **Red lines (`-`)** are what existed before (and were removed).
+* **Green lines (`+`)** are what exist now (and were added).
 
 **Scenario:** We are changing a website's title from "Welcome" to "Hello World".
 
@@ -228,6 +272,7 @@ index 83c4.e92 100644
 +    <h1>Hello World</h1>
      <p>This is a paragraph.</p>
  </body>
+
 ```
 
 ### The Change Diagram
@@ -241,11 +286,6 @@ gitGraph
    
    %% The 'diff' is the comparison between these two points
 ```
-
-### Key Takeaway
-
-  * **The Diagram** shows *when* the change happened (the timeline).
-  * **The Diff** shows *what* specifically changed inside the files between those two dots on the timeline.
 
 ### Generating Commit Messages
 
@@ -265,84 +305,22 @@ A **Changelog** is a file (usually `CHANGELOG.md`) that lists every notable chan
 
 **Workflow with AI:**
 
-1.  Provide the AI with a list of your recent tasks or raw code edits.
-2.  **Prompt:** "Based on these tasks, write a Markdown entry for my Changelog under version 1.2.0. Group changes by 'Added', 'Changed', and 'Fixed'."
+1. Provide the AI with a list of your recent tasks or raw code edits.
+2. **Prompt:** "Based on these tasks, write a Markdown entry for my Changelog under version 1.2.0. Group changes by 'Added', 'Changed', and 'Fixed'."
 
------
+---
 
-## 4\. Lab: Collaborative Version Control
-
-**Learning objective:** Simulate a professional development workflow by managing local project versions manually. Students will create multiple versions of an HTML/CSS project using clearly labeled folders, record changes in a changelog document, and use AI to generate concise commit-style summaries and documentation entries for each iteration.
-
-### Overview
-
-Before using Git commands to automate the process, you will manually manage versions of a project to understand the underlying logic of snapshots and history. You will use AI to act as your "Commit Logger."
-
-### Part 1: Version 1.0 (The Foundation)
-
-1.  Create a master folder named `web-project-history`.
-2.  Inside it, create a folder named `v1.0-initial`.
-3.  Create an `index.html` file inside `v1.0-initial` with a basic webpage structure (Header, Main, Footer).
-4.  **Documentation:** Create a file in the master folder named `manual-log.txt`. Write a one-line summary of what `v1.0` contains.
-
-### Part 2: Version 1.1 (The Feature Update)
-
-1.  **Copy** the entire `v1.0-initial` folder and paste it. Rename the copy to `v1.1-styling`.
-2.  Open the files in `v1.1-styling`.
-3.  Add a `style.css` file and link it. Add a background color and font styles.
-4.  **AI Integration:**
-      * Open your AI assistant.
-      * Describe your changes: "I added a CSS file, linked it to HTML, and added a blue background."
-      * **Prompt:** "Turn this description into a professional Git commit message."
-      * **Action:** Copy the AI-generated message into your `manual-log.txt` under "Version 1.1".
-
-### Part 3: Version 1.2 (The Bug Fix)
-
-1.  **Copy** the `v1.1-styling` folder and paste it. Rename the copy to `v1.2-bugfix`.
-2.  Simulate a bug fix: Change the footer text from "Copyright 2023" to "Copyright 2024".
-3.  **AI Integration:**
-      * **Prompt:** "I updated the copyright year in the footer. Generate a 'fix' type commit message."
-      * **Action:** Log this in `manual-log.txt`.
-
-### Part 4: The Final Changelog
-
-1.  You now have three folders representing three points in time.
-2.  Copy the contents of your `manual-log.txt`.
-3.  **Prompt the AI:** "Convert these three manual log entries into a professional `CHANGELOG.md` format using Semantic Versioning standards."
-4.  Save the result as a new file `CHANGELOG.md` in your master folder.
-
-### Deliverable Structure
-
-Your folder should look like this:
-
-```text
-web-project-history/
-├── v1.0-initial/
-│   └── index.html
-├── v1.1-styling/
-│   ├── index.html
-│   └── style.css
-├── v1.2-bugfix/
-│   ├── index.html
-│   └── style.css
-├── manual-log.txt
-└── CHANGELOG.md
-```
-
------
-
-## 5\. Wrap-Up and Reflection
+## 6. Wrap-Up and Reflection
 
 **Discussion Questions:**
 
-1.  In the lab, how much disk space would we waste if we had 100 versions of a project using the "Copy Folder" method? (This highlights why Git is efficient—it only saves *changes*, not duplicates).
-2.  How did the AI change the tone of your commit messages? Were they clearer than what you would have written?
-3.  Why is it important to separate a "Bug Fix" (Patch) from a "Feature Update" (Minor) in version numbering?
+1. Why is it important to separate a "Bug Fix" (Patch) from a "Feature Update" (Minor) in version numbering?
+2. How did the idea of writing an AI-generated commit message compare to writing one manually? Were they clearer than what you might write on your own?
 
------
+---
 
 ## Resources
 
-  * [Git Documentation](https://git-scm.com/doc)
-  * [Conventional Commits Guide](https://www.conventionalcommits.org/)
-  * [Semantic Versioning (SemVer)](https://semver.org/)
+* [Git Documentation](https://git-scm.com/doc)
+* [Conventional Commits Guide](https://www.conventionalcommits.org/)
+* [Semantic Versioning (SemVer)](https://semver.org/)
